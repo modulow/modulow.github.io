@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slim Kiki Lab</title>
+  <style>
+    :root { --ink:#16202a; --muted:#65737d; --leaf:#5eaa72; --lime:#d9f2ad; --paper:#f7f9f6; --line:#dfe7df; --bubble:#fff; --night:#122019; }
+    * { box-sizing:border-box; } body { margin:0; min-width:320px; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--paper); color:var(--ink); }
+    .app { min-height:100vh; display:grid; grid-template-columns:minmax(330px,43%) 1fr; overflow:hidden; }
+    .chat { min-height:100vh; background:#fcfffa; border-right:1px solid var(--line); display:flex; flex-direction:column; }
+    .top { min-height:76px; padding:17px 22px; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--line); background:rgba(252,255,250,.94); }
+    .kiwi { width:40px; height:40px; border-radius:14px; display:grid; place-items:center; background:radial-gradient(circle at 32% 27%,#eaffc7 0 12%,var(--lime) 13% 58%,#8dcc68 59%); box-shadow:inset 0 -5px 9px #609f5870; font-size:22px; }
+    .top h1 { font-size:16px; margin:0; letter-spacing:-.2px; }.top p{font-size:12px;margin:2px 0 0;color:var(--muted)}
+    .mode { margin-left:auto; border:1px solid var(--line); color:#365642; background:white; padding:7px 10px; border-radius:11px; font-size:12px; }
+    .messages { flex:1; overflow:auto; padding:24px 22px; display:flex; flex-direction:column; gap:14px; }
+    .bubble { max-width:92%; padding:13px 15px; border:1px solid var(--line); background:var(--bubble); border-radius:18px 18px 18px 4px; line-height:1.45; font-size:14px; box-shadow:0 4px 16px #1b35120a; white-space:pre-wrap; }.bubble.you{align-self:flex-end;background:#e9f6df;border-color:#d8ebca;border-radius:18px 18px 4px 18px}.bubble small{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.empty{color:var(--muted);font-size:14px;line-height:1.55;margin:auto 0}
+    .composer { padding:15px 18px 18px; border-top:1px solid var(--line); background:white; }.composer textarea{width:100%;resize:none;min-height:62px;border:1px solid #cbd9ca;border-radius:14px;padding:12px;font:inherit;outline:none}.composer textarea:focus{border-color:var(--leaf);box-shadow:0 0 0 3px #a6d6aa44}.actions{display:flex;gap:8px;align-items:center;margin-top:9px}.actions span{font-size:11px;color:var(--muted);margin-right:auto}.button{border:0;border-radius:11px;padding:9px 12px;background:var(--night);color:white;font-weight:600;cursor:pointer}.button.secondary{background:white;color:#26382b;border:1px solid #cbd9ca}.button:disabled{opacity:.55;cursor:not-allowed}
+    .workspace { padding:clamp(22px,4vw,58px); display:flex; flex-direction:column; gap:25px; background:linear-gradient(132deg,#f0f7ed 0%,#f9fbf7 48%,#eef5ef 100%); }.eyebrow{text-transform:uppercase;letter-spacing:1.1px;font-weight:700;font-size:11px;color:#567762;margin:0}.workspace h2{font-size:clamp(28px,4.2vw,58px);line-height:.98;letter-spacing:-2.4px;max-width:670px;margin:0}.workspace>p{max-width:590px;color:var(--muted);line-height:1.55;margin:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px;max-width:720px}.card{border:1px solid var(--line);border-radius:18px;background:#ffffffcc;padding:17px}.card b{display:block;font-size:21px}.card span{font-size:12px;color:var(--muted)}.panel{max-width:720px;padding:18px;border-radius:18px;background:#173422;color:#eff8eb;box-shadow:0 20px 40px #23542c1a}.panel p{margin:6px 0 14px;color:#d2e8d0;font-size:13px;line-height:1.45}.panel code{display:block;background:#102519;border-radius:10px;padding:12px;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow:auto}.report{border:1px solid #b6d8b3;background:#eff9eb;color:#244b30;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.45}.report button{float:right;margin-left:10px}
+    @media(max-width:840px){.app{grid-template-columns:1fr}.workspace{order:-1;min-height:auto;padding:30px 22px}.workspace h2{font-size:38px}.chat{min-height:70vh;border-right:0;border-top:1px solid var(--line)}.cards{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="chat" aria-label="Slim Kiki conversation">
+      <header class="top"><div class="kiwi" aria-hidden="true">🥝</div><div><h1>Slim Kiki</h1><p>Browser training lab · local session</p></div><span class="mode">AI Mode</span></header>
+      <div id="messages" class="messages"><p class="empty">Try a real FLUX question. This lab keeps only this browser session and turns a bad answer into a ready-to-submit GitHub report.</p></div>
+      <form id="composer" class="composer"><textarea id="question" placeholder="For example: Which course manager in IT Training has the most learners?" aria-label="Ask Slim Kiki"></textarea><div class="actions"><span id="state">Ready for a training turn</span><button class="button secondary" id="clear" type="button">Reset</button><button class="button" type="submit">Ask Slim Kiki</button></div></form>
+    </section>
+    <section class="workspace"><p class="eyebrow">Slim Kiki · training & quality</p><h2>Teach the small kiwi what a correct answer looks like.</h2><p>Same visual language as FLUX AI mode, optimised for a phone or a large screen. Each report contains the question, current conversation context and the answer that needs correction.</p><div class="cards"><div class="card"><b id="turns">0</b><span>training turns</span></div><div class="card"><b>Local</b><span>session context</span></div><div class="card"><b>GitHub</b><span>correction queue</span></div></div><div class="panel"><strong>Current structured context</strong><p>This is the context that is sent with a correction report. It never includes credentials or hidden browser data.</p><code id="context">No validated FLUX selection yet.</code></div><div class="report"><button class="button secondary" id="report" type="button" disabled>Report to Wiki Kiwi</button><strong>Found an incorrect answer?</strong><br>Open a prefilled correction report. Submit it in GitHub; it becomes a permanent regression case for Slim Kiki.</div></section>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const turns = [];
+    let last = null;
+    const normal = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g,' ').trim();
+    function bubble(role, text) { const el=document.createElement('div'); el.className='bubble '+role; el.innerHTML='<small>'+ (role==='you'?'You':'Slim Kiki') +'</small>'+text.replace(/&/g,'&amp;').replace(/</g,'&lt;'); $('messages').querySelector('.empty')?.remove(); $('messages').append(el); $('messages').scrollTop=$('messages').scrollHeight; return el; }
+    function makePlan(question) {
+      const q=normal(question); const sector=/\bit\b|information technology/.test(q)?'IT Training':undefined;
+      const manager=/course manager|manager/.test(q); const learners=/learner|participant|people trained/.test(q);
+      const top=/\bmost|highest|top|largest\b/.test(q); const average=/\baverage|mean\b/.test(q);
+      const scope={year:2026,ldSupported:true}; if(sector) scope.sector=sector;
+      return { scope, entity:manager?'manager':'alp', measure:learners?'learners':'alps', calculation:average?'average':top&&learners?'sum':'count', grouping:top&&manager?'manager':null, resultShape:top&&manager?'grouped-ranking':'records' };
+    }
+    function demoAnswer(plan) {
+      if(plan.resultShape==='grouped-ranking') return 'I understood a ranking by <b>course manager</b>, filtered to <b>'+ (plan.scope.sector||'all sectors') +'</b>, using the <b>sum of learners</b>. Connect this lab to your FLUX catalogue to execute the result.';
+      return 'I captured a <b>'+plan.resultShape+'</b> request for <b>'+plan.measure+'</b>. This training page records the plan and opens a correction report if it is not the intended interpretation.';
+    }
+    $('composer').addEventListener('submit', event => { event.preventDefault(); const question=$('question').value.trim(); if(!question)return; bubble('you',question); const plan=makePlan(question); last={question,plan,answer:demoAnswer(plan),history:turns.slice(-5)}; turns.push(last); window.sessionStorage.setItem('slim-kiki-lab',JSON.stringify(turns)); $('context').textContent=JSON.stringify(plan,null,2); $('turns').textContent=turns.length; window.setTimeout(()=>bubble('kiki',last.answer),180); $('question').value=''; $('report').disabled=false; $('state').textContent='Plan captured — report any mistake'; });
+    $('clear').onclick=()=>{turns.length=0;last=null;sessionStorage.removeItem('slim-kiki-lab');$('messages').innerHTML='<p class="empty">Fresh session. Ask a real FLUX question.</p>';$('context').textContent='No validated FLUX selection yet.';$('turns').textContent='0';$('report').disabled=true;$('state').textContent='Ready for a training turn';};
+    $('report').onclick=()=>{ if(!last)return; const body=['## Slim Kiki correction report','','**Question**','```',last.question,'```','','**Answer shown**','```',last.answer.replace(/<[^>]+>/g,''),'```','','**Structured context**','```json',JSON.stringify(last.plan,null,2),'```','','**Expected answer / correction**','Please describe the correct FLUX result or intended plan.'].join('\n'); const url='https://github.com/modulow/flux-wii-backup/issues/new?template=slim-kiki-correction.yml&title='+encodeURIComponent('[Slim Kiki] '+last.question.slice(0,80))+'&body='+encodeURIComponent(body); window.open(url,'_blank','noopener'); $('state').textContent='Correction report opened in GitHub'; };
+  </script>
+</body>
+</html>
